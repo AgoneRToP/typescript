@@ -222,8 +222,7 @@ try {
 console.log("\nMasala 13:\n");
 
 function isArraye(arr: any): boolean {
-  if (arr.length > 0 && typeof arr !== "string") return true;
-  return false;
+  return Array.isArray(arr);
 }
 
 function isObject(obj: any): boolean {
@@ -278,20 +277,33 @@ console.log(mergeObjects(obj1, obj2)); // Natija: { a: 1, b: 2, c: 3, d: 4 }
 console.log("\nMasala 15:\n");
 
 function flattenArray<T>(arr: T[]): T[] {
-    return arr.flat(Infinity) as T[]
+  return arr.flat(Infinity) as T[];
 }
 
 function findValue(dict: Record<string, any>, key: string): any {
-    if (Object.prototype.hasOwnProperty.call(dict, key)) return dict[key]
-    
-    for (let k in dict){
-        if (typeof dict[k] === "object") {
-            const result = findValue(dict[key], key)
-            if (result !== undefined) return result
-        }
+  if (Object.prototype.hasOwnProperty.call(dict, key)) return dict[key];
+
+  for (let k in dict) {
+    if (typeof dict[k] === "object" && dict[k] !== null) {
+      const result = findValue(dict[k], key);
+      if (result !== undefined) return result;
     }
+  }
+
+  return undefined;
 }
 
+function countDepth(arr: any[]) {
+  if (!Array.isArray(arr)) return 0;
+
+  let maxSubDep = 0;
+
+  for (const element of arr) {
+    maxSubDep = Math.max(maxSubDep, countDepth(element));
+  }
+
+  return 1 + maxSubDep;
+}
 
 const nested = [1, [2, [3, [4, 5]]]];
 console.log(flattenArray(nested)); // Natija: [1, 2, 3, 4, 5]
@@ -299,4 +311,30 @@ console.log(flattenArray(nested)); // Natija: [1, 2, 3, 4, 5]
 const obj = { a: { b: { c: "qiymat" } } };
 console.log(findValue(obj, "c")); // Natija: "qiymat"
 
-// console.log(countDepth([[1, [2, [3]]]])); // Natija: 4
+console.log(countDepth([[1, [2, [3]]]])); // Natija: 4
+
+// Masala 16: Pollyfill va Shunt
+console.log("\nMasala 16:\n");
+
+function myMap<T, R>(num: T[], fun: (item: T, index: number) => R): R[] {
+  return num.map(fun);
+}
+
+function myFilter <T, R>(num: T[], fun: (item: T, index: number) => R): T[] {
+  return num.filter(fun);
+}
+
+function myFind <T, R>(num: T[], fun: (item: T, index: number) => R): T | undefined {
+  return num.find(fun);
+}
+
+const numbers = [1, 2, 3, 4, 5];
+
+const doubled = myMap(numbers, x => x * 2);
+console.log(doubled); // Natija: [2, 4, 6, 8, 10]
+
+const evens = myFilter(numbers, x => x % 2 === 0);
+console.log(evens); // Natija: [2, 4]
+
+const found = myFind(numbers, x => x > 3);
+console.log(found); // Natija: 4
