@@ -4,8 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
     "start": "tsc && node dist/homework.js",
-    "start:dev": "tsc && node --watch dist/homework.js"
+    "start:dev": "concurrently \"npm run build:watch\" \"npx nodemon dist/homework.js\""
   },
   "keywords": [],
   "author": "",

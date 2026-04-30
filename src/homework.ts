@@ -320,21 +320,24 @@ function myMap<T, R>(num: T[], fun: (item: T, index: number) => R): R[] {
   return num.map(fun);
 }
 
-function myFilter <T, R>(num: T[], fun: (item: T, index: number) => R): T[] {
+function myFilter<T, R>(num: T[], fun: (item: T, index: number) => R): T[] {
   return num.filter(fun);
 }
 
-function myFind <T, R>(num: T[], fun: (item: T, index: number) => R): T | undefined {
+function myFind<T, R>(
+  num: T[],
+  fun: (item: T, index: number) => R,
+): T | undefined {
   return num.find(fun);
 }
 
 const numbers = [1, 2, 3, 4, 5];
 
-const doubled = myMap(numbers, x => x * 2);
+const doubled = myMap(numbers, (x) => x * 2);
 console.log(doubled); // Natija: [2, 4, 6, 8, 10]
 
-const evens = myFilter(numbers, x => x % 2 === 0);
+const evens = myFilter(numbers, (x) => x % 2 === 0);
 console.log(evens); // Natija: [2, 4]
 
-const found = myFind(numbers, x => x > 3);
+const found = myFind(numbers, (x) => x > 3);
 console.log(found); // Natija: 4
