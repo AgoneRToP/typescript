@@ -6,8 +6,8 @@
   "scripts": {
     "build": "tsc",
     "build:watch": "tsc --watch",
-    "start": "tsc && node dist/homework.js",
-    "start:dev": "concurrently \"npm run build:watch\" \"npx nodemon dist/homework.js\""
+    "start": "tsc && node dist/homework2.js",
+    "start:dev": "concurrently \"npm run build:watch\" \"npx nodemon dist/homework2.js\""
   },
   "keywords": [],
   "author": "",
