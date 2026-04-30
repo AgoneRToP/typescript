@@ -73,7 +73,7 @@ class Car {
   }
 
   brake(): void {
-    this.speed -= 10;
+    if (this.speed > 0) this.speed -= 10;
   }
 
   getInfo(): string {
