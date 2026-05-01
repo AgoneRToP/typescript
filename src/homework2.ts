@@ -207,7 +207,7 @@ class Teacher extends Person {
     this.salary = salary;
   }
 
-  get salary() {
+  get salary(): number {
     return this._salary;
   }
 
@@ -248,12 +248,12 @@ class Student extends Person {
   }
 
   get gpa(): number {
-    return this._gpa
+    return this._gpa;
   }
 
   set gpa(value: number) {
-    if (0 <= value && value <= 4.0) this._gpa = value
-    else console.log ("0-4.0 oralig'ida bo'lishi kerak!")
+    if (0 <= value && value <= 4.0) this._gpa = value;
+    else console.log("0-4.0 oralig'ida bo'lishi kerak!");
   }
 
   getRole(): string {
@@ -270,7 +270,7 @@ GPA: ${this.gpa.toLocaleString()}
   }
 
   submitAssignment(subject: string): void {
-    console.log(`${this.name} ${subject} fanidan topshiriq topshirdi.`)
+    console.log(`${this.name} ${subject} fanidan topshiriq topshirdi.`);
   }
 }
 
